@@ -1,5 +1,5 @@
 # Image layer for building the application
-# If the Node.js version changes, re-mirror the image before updating this digest.
+# If the Node.js version changes, select the matching catalog candidate and refresh its digest.
 ## builder : tag: "artifactory.devhub-cloud.cisco.com/sto-cg-docker/node:v24.22.1-dev" ##
 FROM artifactory.devhub-cloud.cisco.com/sto-cg-docker/node:v24.22.1-dev@sha256:0d2b8e79482e151afd7656f9a72a14a3afd6c99df7dab00598b340e2d0c00d98 AS build
 # The -dev image defaults to a non-root user; apk package installation needs root.
@@ -72,7 +72,7 @@ RUN test -e /usr/src/app/deploy/node_modules/express/package.json && \
 
 # Image layer for running the application
 ## runtime : tag: "artifactory.devhub-cloud.cisco.com/sto-ccc-docker-local/hardened_alpine:3.24-fips-2026.12.02" ##
-# Image created: 2026-10-22 (linux/amd64 and linux/arm64 config metadata).
+# Catalog rebuild tag dated 2026-12-02 (linux/amd64 and linux/arm64/v8).
 FROM artifactory.devhub-cloud.cisco.com/sto-ccc-docker-local/hardened_alpine:3.24-fips-2026.12.02@sha256:f8a057bdb1b92907adf8b70b6e8441b94a8514fdf601a43c1466148af001acb4 AS runner
 
 WORKDIR /usr/src/app
