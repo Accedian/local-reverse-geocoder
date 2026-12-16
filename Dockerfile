@@ -1,7 +1,9 @@
 # Image layer for building the application
-# If the Node.js version changes, re-mirror the image before updating this digest.
-## builder : tag: "us-docker.pkg.dev/npav-172917/docker-mirrors/node:24.22.1-alpine3.24" ##
-FROM us-docker.pkg.dev/npav-172917/docker-mirrors/node@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS build
+# If the Node.js version changes, select the matching catalog candidate and refresh its digest.
+## builder : tag: "artifactory.devhub-cloud.cisco.com/sto-cg-docker/node:v24.22.1-dev" ##
+FROM artifactory.devhub-cloud.cisco.com/sto-cg-docker/node:v24.22.1-dev@sha256:0d2b8e79482e151afd7656f9a72a14a3afd6c99df7dab00598b340e2d0c00d98 AS build
+# The -dev image defaults to a non-root user; apk package installation needs root.
+USER root
 
 RUN apk add --no-cache curl unzip
 
@@ -69,9 +71,9 @@ RUN test -e /usr/src/app/deploy/node_modules/express/package.json && \
     test ! -e /usr/src/app/deploy/node_modules/@types
 
 # Image layer for running the application
-## runtime : tag: "gcr.io/npav-172917/sto-ccc-cloud9/hardened_alpine:3.24-fips" ##
-# Image created: 2026-10-22 (linux/amd64 and linux/arm64 config metadata).
-FROM gcr.io/npav-172917/sto-ccc-cloud9/hardened_alpine:3.24-fips@sha256:9d952585020c7cc5c4523cafa839f6611fd389b5befff371ffe43afe618e8b45 AS runner
+## runtime : tag: "artifactory.devhub-cloud.cisco.com/sto-ccc-docker-local/hardened_alpine:3.24-fips-2026.12.02" ##
+# Catalog rebuild tag dated 2026-12-02 (linux/amd64 and linux/arm64/v8).
+FROM artifactory.devhub-cloud.cisco.com/sto-ccc-docker-local/hardened_alpine:3.24-fips-2026.12.02@sha256:f8a057bdb1b92907adf8b70b6e8441b94a8514fdf601a43c1466148af001acb4 AS runner
 
 WORKDIR /usr/src/app
 
